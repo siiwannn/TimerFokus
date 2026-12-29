@@ -27,7 +27,7 @@ public class Widget : Form {
     // ---------- data ----------
     int focus = 25, rest = 5, style = 0, color = unchecked((int)0xFFFF9F0A), zoom = 125, tone;
     bool top = true, sound = true, card = false, autoStart = false, autoContinue = false;
-    bool resting, running, ringing, settings, blink;
+    bool resting, running, ringing, settings, blink, done;
     bool editing, editRest, editFresh; string editBuf = "";
     int ringTicks;
     double left; DateTime end;
@@ -98,7 +98,8 @@ public class Widget : Form {
         try { tray.ShowBalloonTip(8000, title, text, ToolTipIcon.Warning); } catch (Exception) { }
     }
     void NotifyPhase() {
-        if (resting) Notify("Waktunya Istirahat!", "Sesi fokus selesai. Istirahat " + rest + " menit.");
+        if (done) Notify("Sesi selesai!", "Istirahat selesai. Tekan Play buat mulai fokus lagi.");
+        else if (resting) Notify("Waktunya Istirahat!", "Sesi fokus selesai. Istirahat " + rest + " menit.");
         else Notify("Waktunya Fokus!", "Istirahat selesai. Mulai fokus " + focus + " menit.");
     }
     // bener-bener paksa widget ke paling depan & ambil fokus walau app lain lagi aktif
@@ -214,19 +215,23 @@ public class Widget : Form {
         var p = Player();
         if (p != null) { try { if (ringing) p.PlayLooping(); else p.Play(); } catch (Exception) { } }  // dengar dulu
     }
-    void Reset() { StopAlarm(); running = ringing = false; blink = false; left = Total; }
+    void Reset() { StopAlarm(); running = ringing = false; blink = false; done = false; left = Total; }
     void Play() {
         if (ringing) {
             ringing = false; blink = false; StopAlarm();
             if (running) return;   // "Lanjut otomatis": fase berikutnya sudah jalan, klik cuma matiin alarm
         }
+        done = false;
         running = !running;
         if (running) end = DateTime.UtcNow.AddSeconds(left);
     }
     // waktu habis: ganti fase, bunyikan alarm; kalau "Lanjut otomatis" ON fase berikutnya langsung jalan
+    // kecuali istirahat yang habis: sesi selesai, timer berhenti nunggu Play
     void FinishPhase() {
+        bool wasRest = resting;
         resting = !resting; Reset(); ringing = true; ringTicks = 0; blink = true; settings = false;
-        if (autoContinue) { running = true; end = DateTime.UtcNow.AddSeconds(left); }
+        done = wasRest;
+        if (autoContinue && !done) { running = true; end = DateTime.UtcNow.AddSeconds(left); }
         StartAlarm();
         NotifyPhase();
         TopMost = true;
@@ -327,7 +332,7 @@ public class Widget : Form {
         var ac = Color.FromArgb(color); var dark = Color.FromArgb(215, 28, 28, 30);
         int sec = (int)Math.Ceiling(left); string time = (sec / 60).ToString("00") + ":" + (sec % 60).ToString("00");
         float ratio = (float)(left / Total);
-        string name = ringing ? "HABIS!" : resting ? "Istirahat" : "Fokus";
+        string name = ringing ? (done ? "Selesai!" : "Istirahat!") : resting ? "Istirahat" : "Fokus";
         string play = (running && !ringing) ? "pause" : "play";
         bool hot = ringing && blink;
         // tanpa latar: saat alarm elemen aksen & angka waktu saling tukar warna tiap kedipan

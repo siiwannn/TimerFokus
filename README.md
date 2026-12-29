@@ -11,7 +11,7 @@ Widget timer **Fokus / Istirahat** untuk Windows — WinForms C# (.NET Framework
 ## Fitur
 
 - **3 gaya tampilan**: Angka, Cincin, dan Pill (flat, minimalis, transparan/opsional latar kartu).
-- **Siklus Fokus ↔ Istirahat**: otomatis pindah fase saat waktu habis, alarm berhenti sendiri setelah 10 detik, fase berikutnya menunggu klik **Play** (opsional "Lanjut otomatis").
+- **Siklus Fokus → Istirahat → Selesai**: saat fokus habis alarm bunyi dan pindah ke Istirahat (opsional langsung jalan dengan "Lanjut otomatis"); saat istirahat habis sesi **selesai** — alarm bunyi "Selesai!" lalu timer berhenti di Fokus penuh menunggu klik Play. Alarm selalu berhenti sendiri setelah 10 detik.
 - **Alarm**: nada Windows asli (`C:\Windows\Media\Alarm*.wav`, bisa diganti-ganti), looping, plus kedip visual, jendela dipaksa ke depan, flash taskbar, dan toast notifikasi.
 - **Kontrol**:
   - Klik kiri tombol bulat = Play / Pause (saat alarm = matikan alarm).
