@@ -1,5 +1,6 @@
 # screenshot / hasil uji
 *.png
+!docs/*.png
 *.jpg
 *.jpeg
 *.gif

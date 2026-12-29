@@ -2,6 +2,12 @@
 
 Widget timer **Fokus / Istirahat** untuk Windows — WinForms C# (.NET Framework 4.0), semua UI digambar manual (tanpa kontrol bawaan), transparan per-pixel, dan selalu di depan.
 
+## Tampilan
+
+![Tampilan TimerFokus](docs/demo.png)
+
+*Render langsung dari aplikasi: gaya Pill (sedang jalan), Angka, Cincin (fase Istirahat), dan halaman Pengaturan.*
+
 ## Fitur
 
 - **3 gaya tampilan**: Angka, Cincin, dan Pill (flat, minimalis, transparan/opsional latar kartu).
