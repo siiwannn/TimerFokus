@@ -1,0 +1,50 @@
+# TimerFokus
+
+Widget timer **Fokus / Istirahat** untuk Windows — WinForms C# (.NET Framework 4.0), semua UI digambar manual (tanpa kontrol bawaan), transparan per-pixel, dan selalu di depan.
+
+## Fitur
+
+- **3 gaya tampilan**: Angka, Cincin, dan Pill (flat, minimalis, transparan/opsional latar kartu).
+- **Siklus Fokus ↔ Istirahat**: otomatis pindah fase saat waktu habis, alarm berhenti sendiri setelah 10 detik, fase berikutnya menunggu klik **Play** (opsional "Lanjut otomatis").
+- **Alarm**: nada Windows asli (`C:\Windows\Media\Alarm*.wav`, bisa diganti-ganti), looping, plus kedip visual, jendela dipaksa ke depan, flash taskbar, dan toast notifikasi.
+- **Kontrol**:
+  - Klik kiri tombol bulat = Play / Pause (saat alarm = matikan alarm).
+  - Reset = ulang fase yang sedang tampil.
+  - Pengaturan = buka halaman setelan.
+  - Klik kanan widget / tray icon = menu `Pengaturan`, `Reset`, `Selalu di depan`, `Keluar`.
+- **Pengaturan**: durasi fokus & istirahat (bisa diketik langsung di angkanya), gaya, warna aksen (4 preset + color picker), latar kartu, selalu di depan, suara alarm, mulai otomatis (registry `HKCU\...\Run`), lanjut otomatis, nada alarm, ukuran widget 60–240%.
+- **Tray icon** jam bulat warna aksen; klik kiri untuk menampilkan widget.
+- **Zoom** hanya berlaku ke widget utama, halaman Pengaturan tetap ukuran logis.
+- **Kontras otomatis**: warna aksen terang (mis. putih) otomatis membuat teks/tombol jadi gelap.
+
+## Build
+
+Butuh `csc.exe` dari .NET Framework 4.0 (sudah ada di Windows 10/11).
+
+```bat
+build.bat
+```
+
+atau manual:
+
+```bat
+%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /optimize /out:TimerFokus.exe Timer.cs
+```
+
+## Konfigurasi
+
+Disimpan otomatis di `%APPDATA%\TimerFokusCS.txt` dengan format CSV berurutan:
+
+```
+focus, rest, style, color, top, sound, card, x, y, zoom, tone, autoStart, autoContinue
+```
+
+- `style`: `0` Angka, `1` Cincin, `2` Pill
+- `color`: ARGB integer (mis. `-24822` = `0xFFFF9F0A` oranye)
+- `tone`: indeks nada alarm
+
+## File
+
+- `Timer.cs` — seluruh kode aplikasi (satu file, C# 5).
+- `build.bat` — script build cepat.
+- `TimerFokus.exe` — hasil build siap jalan.

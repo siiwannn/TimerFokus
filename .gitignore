@@ -1,0 +1,13 @@
+# screenshot / hasil uji
+*.png
+*.jpg
+*.jpeg
+*.gif
+
+# build & IDE
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.log
