@@ -26,7 +26,7 @@ public class Widget : Form {
 
     // ---------- data ----------
     int focus = 25, rest = 5, style = 0, color = unchecked((int)0xFFFF9F0A), zoom = 125, tone;
-    bool top = true, sound = true, card = false, autoStart = false, autoContinue = false;
+    bool top = true, sound = true, card = false, autoStart = true, autoContinue = false;
     bool resting, running, ringing, settings, blink, done;
     bool editing, editRest, editFresh; string editBuf = "";
     int ringTicks;
@@ -83,9 +83,12 @@ public class Widget : Form {
         }
     }
     void UpdateTrayIcon() {
-        if (tray == null) return;
-        try { var ic = MakeIcon(Color.FromArgb(color)); var old = tray.Icon; tray.Icon = ic; if (old != null) old.Dispose(); }
+        var ic = MakeIcon(Color.FromArgb(color));
+        try { if (Icon != null) Icon.Dispose(); Icon = (Icon)ic.Clone(); }   // ikon taskbar / Alt+Tab
         catch (Exception) { }
+        if (tray == null) { ic.Dispose(); return; }
+        try { var old = tray.Icon; tray.Icon = ic; if (old != null) old.Dispose(); }
+        catch (Exception) { ic.Dispose(); }
     }
     void ShowWidget() {
         if (!Visible) Show();

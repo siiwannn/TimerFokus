@@ -19,7 +19,8 @@ Widget timer **Fokus / Istirahat** untuk Windows — WinForms C# (.NET Framework
   - Pengaturan = buka halaman setelan.
   - Klik kanan widget / tray icon = menu `Pengaturan`, `Reset`, `Selalu di depan`, `Keluar`.
 - **Pengaturan**: durasi fokus & istirahat (bisa diketik langsung di angkanya), gaya, warna aksen (4 preset + color picker), latar kartu, selalu di depan, suara alarm, mulai otomatis (registry `HKCU\...\Run`), lanjut otomatis, nada alarm, ukuran widget 60–240%.
-- **Tray icon** jam bulat warna aksen; klik kiri untuk menampilkan widget.
+- **Tray icon** jam bulat warna aksen; klik kiri untuk menampilkan widget. EXE dan jendela punya ikon jam yang sama (multi-ukuran 16–256px), ikut berubah sesuai warna aksen.
+- **Mulai otomatis** default ON: aplikasi mendaftarkan diri ke startup Windows (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run` → `TimerFokus` = path exe) dan memperbarui path tiap kali dijalankan (kalau folder exe dipindah, jalankan sekali lagi). Bisa dimatikan di Pengaturan.
 - **Zoom** hanya berlaku ke widget utama, halaman Pengaturan tetap ukuran logis.
 - **Kontras otomatis**: warna aksen terang (mis. putih) otomatis membuat teks/tombol jadi gelap.
 
@@ -34,7 +35,7 @@ build.bat
 atau manual:
 
 ```bat
-%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /optimize /out:TimerFokus.exe Timer.cs
+%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /optimize /win32icon:TimerFokus.ico /out:TimerFokus.exe Timer.cs
 ```
 
 ## Konfigurasi
@@ -52,5 +53,6 @@ focus, rest, style, color, top, sound, card, x, y, zoom, tone, autoStart, autoCo
 ## File
 
 - `Timer.cs` — seluruh kode aplikasi (satu file, C# 5).
+- `TimerFokus.ico` — ikon aplikasi (multi-ukuran, dipakai di EXE dan jendela).
 - `build.bat` — script build cepat.
 - `TimerFokus.exe` — hasil build siap jalan.
