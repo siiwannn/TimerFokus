@@ -69,8 +69,10 @@ public class Widget : Form {
         using (var bmp = new Bitmap(32, 32)) {
             using (var g = Graphics.FromImage(bmp)) {
                 g.SmoothingMode = SmoothingMode.AntiAlias;
-                using (var b = new SolidBrush(c)) g.FillEllipse(b, 1, 1, 30, 30);
-                using (var p = new Pen(Ink(c), 3.2f)) using (var ink = new SolidBrush(Ink(c))) {
+                using (var b = new SolidBrush(Color.White)) g.FillEllipse(b, 1, 1, 30, 30);
+                // jarum pakai warna aksen; kalau aksennya terang/putih pakai tinta gelap biar tetap kebaca
+                Color hand = Lum(c) > 180 ? Color.FromArgb(22, 22, 24) : c;
+                using (var p = new Pen(hand, 3.2f)) using (var ink = new SolidBrush(hand)) {
                     p.StartCap = p.EndCap = LineCap.Round;
                     g.DrawLine(p, 16, 16, 16, 8);
                     g.DrawLine(p, 16, 16, 22, 19);

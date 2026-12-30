@@ -19,7 +19,7 @@ Widget timer **Fokus / Istirahat** untuk Windows — WinForms C# (.NET Framework
   - Pengaturan = buka halaman setelan.
   - Klik kanan widget / tray icon = menu `Pengaturan`, `Reset`, `Selalu di depan`, `Keluar`.
 - **Pengaturan**: durasi fokus & istirahat (bisa diketik langsung di angkanya), gaya, warna aksen (4 preset + color picker), latar kartu, selalu di depan, suara alarm, mulai otomatis (registry `HKCU\...\Run`), lanjut otomatis, nada alarm, ukuran widget 60–240%.
-- **Tray icon** jam bulat warna aksen; klik kiri untuk menampilkan widget. EXE dan jendela punya ikon jam yang sama (multi-ukuran 16–256px), ikut berubah sesuai warna aksen.
+- **Tray icon** jam bulat **putih** dengan jarum warna aksen; klik kiri untuk menampilkan widget. EXE dan jendela punya ikon jam yang sama (multi-ukuran 16–256px), warna jarumnya ikut warna aksen.
 - **Mulai otomatis** default ON: aplikasi mendaftarkan diri ke startup Windows (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run` → `TimerFokus` = path exe) dan memperbarui path tiap kali dijalankan (kalau folder exe dipindah, jalankan sekali lagi). Bisa dimatikan di Pengaturan.
 - **Zoom** hanya berlaku ke widget utama, halaman Pengaturan tetap ukuran logis.
 - **Kontras otomatis**: warna aksen terang (mis. putih) otomatis membuat teks/tombol jadi gelap.
